@@ -1,0 +1,24 @@
+#!/bin/sh
+# ed_dispatch - parse LLM response, run ed scripts
+# Usage: ed_dispatch <script>:<sequence>
+
+set -e
+SCRIPTS_DIR="${ED_SCRIPTS_DIR:-$(dirname "")/../scripts}"
+
+if [ $# -eq 0 ]; then
+    echo "[g]it  [h]ub  [s]earch  [?]"
+    exit 0
+fi
+
+INPUT="$1"
+SCRIPT=$(echo "$INPUT" | cut -d: -f1 | tr '[:upper:]' '[:lower:]')
+SEQUENCE=$(echo "$INPUT" | cut -d: -f2-)
+
+case "$SCRIPT" in
+    g|h|s) SCRIPT_FILE="$SCRIPTS_DIR/${SCRIPT}.ed" ;;
+    \?) echo "?"; exit 0 ;;
+    *) echo "?"; exit 1 ;;
+esac
+
+[ -z "$SEQUENCE" ] && { echo "need sequence"; exit 0; }
+echo "$SEQUENCE" | ed -s "$SCRIPT_FILE" 2>/dev/null || echo "?"

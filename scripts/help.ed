@@ -1,0 +1,8 @@
+# help.ed - the only valid response to ?
+1,$d
+a
+?
+.
+1p
+Q
+

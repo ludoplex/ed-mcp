@@ -1,0 +1,28 @@
+# h.ed - gh (GitHub CLI) operations
+# Commands: n(ew) c(lone) p(r) i(ssue) s(ync) f(ork) v(iew) l(ist)
+#
+# Usage: echo "nps" | ed -s h.ed
+
+1,$d
+a
+.
+0r !cat
+1s/n/# new: need name\
+/g
+1s/c/# clone: need repo\
+/g
+1s/p/!gh pr create --fill\
+/g
+1s/i/# issue: need title\
+/g
+1s/s/!gh repo sync\
+/g
+1s/f/!gh repo fork --clone=false\
+/g
+1s/v/!gh repo view --web\
+/g
+1s/l/!gh repo list --limit 10\
+/g
+1,$p
+Q
+

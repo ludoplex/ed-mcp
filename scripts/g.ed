@@ -1,0 +1,33 @@
+# g.ed - git operations
+# Input: sequence of single-char commands via H buffer
+# Commands: i(nit) a(dd) c(ommit) p(ush) b(ranch) m(erge) l(og) s(tatus) d(iff)
+#
+# Usage: echo "icp" | ed -s g.ed
+# Result: init, commit, push
+
+# Read command sequence from stdin into hold buffer
+1,$d
+a
+.
+0r !cat
+1s/i/!git init\
+/g
+1s/a/!git add -A\
+/g
+1s/c/!git commit -s -m "update"\
+/g
+1s/p/!git push origin HEAD\
+/g
+1s/s/!git status -s\
+/g
+1s/l/!git log --oneline -10\
+/g
+1s/d/!git diff --stat\
+/g
+1s/b/# branch: need name\
+/g
+1s/m/!git merge\
+/g
+1,$p
+Q
+

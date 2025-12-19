@@ -1,0 +1,34 @@
+# s.ed - fravia search operations
+# Commands: 1-8 (phase) t(opic) e(ngine) c(odes)
+#
+# Usage: echo "1t" | ed -s s.ed
+
+1,$d
+a
+.
+0r !cat
+1s/1/phase: S1 Reconnaissance\
+/g
+1s/2/phase: S2 Surface Scan\
+/g
+1s/3/phase: S3 Deep Documents\
+/g
+1s/4/phase: S4 Structural\
+/g
+1s/5/phase: S5 High-Signal\
+/g
+1s/6/phase: S6 Negative-Space\
+/g
+1s/7/phase: S7 Temporal\
+/g
+1s/8/phase: S8 Regional\
+/g
+1s/t/topic: (need value)\
+/g
+1s/e/engines: g(oogle) b(ing) y(andex) d(dg)\
+/g
+1s/c/codes: A-Z=blocks s,f,t,u,c,l,a=filters\
+/g
+1,$p
+Q
+
